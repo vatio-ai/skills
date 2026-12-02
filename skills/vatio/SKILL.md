@@ -37,7 +37,9 @@ There is no CLI and no config file. Never write a `vatio.yml` or run `vatio`.
 What the MCP cannot do, the person does in the inbox (https://inbox.vatio.ai):
 connecting WhatsApp or Instagram (Meta's consent opens only in a browser;
 `get_whatsapp` and `share_instagram_connect_link` give the link), creating a
-secret key or a webhook (its secret is shown once, to a person), and paying.
+secret key (shown once, to a person), and paying. A webhook is created with
+`create_webhook`: run the command it answers with inside the one that stores
+the secret in the project's secrets, and never print the secret.
 
 ## 1. Look at what is there
 
