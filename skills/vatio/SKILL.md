@@ -89,7 +89,9 @@ business facts.
    plainly, with the never-say rules as explicit rules), a `name` and a
    `personality`.
 2. **What it knows.** One `write_knowledge_entry` per topic: the first one
-   creates the base and gives it to the agent.
+   creates the base and gives it to the agent. `access: "private"` keeps an
+   entry from the public: only a signed-in user (step 6) or someone on the
+   team gets it (https://vatio.ai/docs/knowledge.md#private-entries).
 3. **What it looks up and does.** `set_secret` for the backend's URL and
    credential, taking the values from the app's `.env` (never repeat one back
    or write it into a file); `set_backend` with `base_url` and `headers` that
@@ -105,7 +107,9 @@ business facts.
 
    An endpoint the app does not have yet is yours to write in the app. A tool
    that writes needs a test value (`set_secret` with `tests: true`, a staging
-   API), which the team's conversations and the tests use.
+   API), which the team's conversations and the tests use. Any method but `GET`
+   counts as a write: a `POST` that only reads (a search with its filters in
+   the body) takes `read_only: true`.
 4. **What wakes it besides a message.**
    - `set_schedule` with `key`, `days`, `at`, `timezone`, `to` (`team`, a role
      and above, or phone numbers) and `event`: what the agent is told each time,
