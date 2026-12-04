@@ -105,7 +105,6 @@ business facts.
      when the backend can answer what it would do without doing it).
    - `access` with a team role (`supervisor`, `developer`, `owner`) keeps a tool for the
      team; `private` for a signed-in user (step 6).
-   - `follow_ups: true` lets the backend's answer schedule reminders.
    - `async` is for work that takes longer than 30 seconds.
 
    An endpoint the app does not have yet is yours to write in the app. A tool
