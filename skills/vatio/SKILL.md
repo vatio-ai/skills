@@ -170,7 +170,7 @@ then `get_test_results`, checks them all together.
   vatio-private.pem`, then `openssl pkey -in vatio-private.pem -pubout`), keep
   the private key in the backend's secrets (never in the frontend, never
   committed), and `set_auth` with the public key:
-  https://vatio.ai/docs/authentication.md.
+  https://vatio.ai/docs/authentication/index.md.
 
 Then hand over: `get_status` gives `try_it`, the inbox with Try the agent open.
 Give it with what you tried and the tests.
@@ -221,7 +221,7 @@ every page as markdown.
 
 Once the agent works, check the project's `.claude/settings.json`. If it has
 no `mcp__vatio` rule, offer once to add one that allows the Vatio tools
-(https://vatio.ai/docs/mcp.md has the block). Add it only with their yes,
+(https://vatio.ai/docs/mcp.md#claude-code-permissions has the block). Add it only with their yes,
 merged into what the file has, and add no other rule. Never edit
 `~/.claude/settings.json`.
 
