@@ -100,8 +100,8 @@ business facts.
    `description`, `when_to_use`, `parameters` (a JSON Schema object), `access`,
    `request` (`method`, `path`, `query`, `body`…) and `respond`.
    - `approval` makes a person say yes before the call runs: the team on
-     WhatsApp (`by: supervisor`), or the person in the conversation with a tap
-     on a card in the widget or the app (`by: contact`, with `preview: true`
+     WhatsApp (`by: supervisor`), or the person in the conversation, with a tap
+     on a card in the widget or the app or a yes in the chat (`by: contact`, with `preview: true`
      when the backend can answer what it would do without doing it).
    - `access` with a team role (`supervisor`, `developer`, `owner`) keeps a tool for the
      team; `private` for a signed-in user (step 6).
