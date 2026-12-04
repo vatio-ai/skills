@@ -83,7 +83,9 @@ know and offers a person.
 ### 3. Build it
 
 1. **The workspace and its instructions.** `create_workspace` with a `slug`
-   from the business's name (it cannot change later), then `update_agent`
+   from the business's name (it cannot change later) and its `timezone` (an
+   IANA name such as `America/Mexico_City`: ask if the app does not say; the
+   agent tells the time in it), then `update_agent`
    with `instructions` (the job, plainly, with the never-say rules as explicit
    rules), a `name` and a `personality` (https://vatio.ai/docs/the-agent.md).
 2. **What it knows.** One `write_knowledge_entry` per topic (`base`,
