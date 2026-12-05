@@ -101,8 +101,14 @@ know and offers a person.
    `access`, `request` (`method`, `path`, `query`, `body`…) and `respond`.
    - `approval`: a person says yes before the call runs, the team on WhatsApp
      (`by: supervisor`) or the person in the conversation, with a tap on a card
-     or a yes in the chat (`by: contact`, `preview: true` when the backend can say what it would do
-     without doing it) (https://vatio.ai/docs/approvals.md).
+     (two buttons on WhatsApp and Instagram) or a yes in the chat (`by: contact`,
+     `preview: true` when the backend can say what it would do without doing
+     it) (https://vatio.ai/docs/approvals.md).
+   - `respond.choices`: what the person picks from (times, professionals,
+     plans) becomes buttons they tap instead of typing, and the agent gets the
+     id of the one tapped: `{"from": "slots", "id": "id", "title": "label"}`.
+     `respond.cards` shows things with a picture, `respond.buttons` sends a URL
+     as a button (https://vatio.ai/docs/buttons.md).
    - `access`: a team role (`supervisor`, `developer`, `owner`) keeps a tool
      for the team; `private` runs it as a signed-in user.
    - `async`: work over 30 seconds (https://vatio.ai/docs/async.md).
@@ -153,6 +159,10 @@ tool's response, not the instructions.
 - A schedule: send its `event` text with `as_phone: "me"`.
 - A confirmation card (`approval: {by: contact}`): `chat_with_agent` with the
   `chat_id` and `confirm: true` or `false`, and no `message`.
+- Options or cards (`[option]` and `[card]` lines in the reply):
+  `chat_with_agent` with the `chat_id` and `tap`, an option's title or id. Then
+  ask the person to try it from their phone on WhatsApp, where the buttons are
+  WhatsApp's own.
 - A file: run the curl command `prepare_file` returns, then pass the id in
   `chat_with_agent`'s `files`.
 
