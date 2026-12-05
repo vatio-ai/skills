@@ -92,7 +92,7 @@ know and offers a person.
    `content`): the first write to a base creates it and gives it to the agent.
    `access: "private"` keeps an entry for signed-in users and the team
    (https://vatio.ai/docs/knowledge.md).
-3. **What it looks up and does.** `set_secret` (`key`, `secret_value`) for the
+3. **What it looks up and does.** `set_secret` (`key`, `value`) for the
    backend's URL and credential, from the app's `.env`: never repeat one back
    or write it into a file. `set_backend` with `base_url: "$env.APP_API"` and
    `headers: {"Authorization": "Bearer $env.APP_API_KEY"}`. Then one
@@ -112,8 +112,8 @@ know and offers a person.
    - `access`: a team role (`supervisor`, `developer`, `owner`) keeps a tool
      for the team; `private` runs it as a signed-in user.
    - `async`: work over 30 seconds (https://vatio.ai/docs/async.md).
-   - Any method but `GET` is a write, and needs a test value: `set_secret`
-     with `tests: true` (a staging API), which the team's conversations and
+   - Any method but `GET` is a write, and needs a test value: `set_secret`'s
+     `test_value` (a staging API), which the team's conversations and
      the tests use (https://vatio.ai/docs/tools.md#secrets). A `POST` that
      only reads takes `read_only: true`.
 
