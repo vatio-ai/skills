@@ -94,11 +94,12 @@ know and offers a person.
    (https://vatio.ai/docs/knowledge.md).
 3. **What it looks up and does.** `set_secret` (`key`, `value`) for the
    backend's URL and credential, from the app's `.env`: never repeat one back
-   or write it into a file. `set_backend` with `base_url: "$env.APP_API"` and
-   `headers: {"Authorization": "Bearer $env.APP_API_KEY"}`. Then one
-   `set_tool` per endpoint, after reading https://vatio.ai/docs/tools.md:
-   `name`, `description`, `when_to_use`, `parameters` (a JSON Schema object),
-   `access`, `request` (`method`, `path`, `query`, `body`…) and `respond`.
+   or write it into a file. Then one `set_tool` per endpoint, after reading
+   https://vatio.ai/docs/tools.md: `name`, `description` (what it does and
+   when to call it), `parameters` (a JSON Schema object), `access`, `request`
+   (`method`, `base_url: "$env.APP_API"`, `path`, `headers:
+   {"Authorization": "Bearer $env.APP_API_KEY"}`, `query`, `body`…) and
+   `respond`.
    - `approval`: a person says yes before the call runs, the team on WhatsApp
      (`by: supervisor`) or the person in the conversation, with a tap on a card
      (two buttons on WhatsApp and Instagram) or a yes in the chat (`by: contact`,
@@ -229,7 +230,7 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
    account); signed-out users get no token and only the public tools. Make a
    keypair (`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out
    vatio-private.pem`, then `openssl pkey -in vatio-private.pem -pubout`) and
-   `set_auth` with `public_key`. The private key stays in the backend's
+   `update_agent` with `auth: {public_key}`. The private key stays in the backend's
    secrets, never in the frontend or a commit; with it the backend signs a
    short-lived token for the signed-in user
    (https://vatio.ai/docs/authentication/index.md). The web passes it to the
