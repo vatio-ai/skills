@@ -61,7 +61,7 @@ Tell the person what you found and what you recommend before building.
 Agree on these in a few lines. Ask only what you cannot find out, all at
 once; a vague answer gets a question back, not a guess. Never invent prices,
 hours or policies: if the owner does not know yet, the agent says it does not
-know and offers a person.
+know and asks the team (`ask_team`).
 
 1. **Its job.** What it does, for whom, and what it must never say or promise
    (discounts, delivery dates, diagnoses).
@@ -75,10 +75,13 @@ know and offers a person.
 4. **What it may do alone.** Which actions are tools, which need a person's
    yes first (a refund, a cancellation), and which are only for the team.
 5. **What it tells the team, and when it stays quiet.** A notice: a question
-   it cannot answer, an approval, a handoff (a customer needs a person), a
-   summary of work it did on its own, or an alert. The agent picks the kind;
-   the workspace decides who gets it (https://vatio.ai/docs/notices.md). An
-   agent that writes only when it matters is one people keep listening to.
+   it cannot answer (`ask_team`), an approval (a tool with `approval`), a
+   summary of work it did on its own or of something the team should hear,
+   or an alert (`notify_team`). The agent picks the kind; the workspace
+   decides who gets it (https://vatio.ai/docs/notices.md). It answers every
+   customer itself and never hands a conversation to a person
+   (https://vatio.ai/docs/takeover.md). An agent that writes only when it
+   matters is one people keep listening to.
 
 ### 3. Build it
 
@@ -123,12 +126,12 @@ know and offers a person.
    one per job.
 4. **Its built-in tools**, listed in `update_agent`'s `tools` next to its own
    (`tools` replaces the whole list: read `get_agent` first). `notify_team`
-   sends a notice (`handoff`, `summary`, `alert`); say in the instructions
-   when ("if orders are overdue, send the team a summary with notify_team; if
-   not, send nothing"). `ask_team` takes a question to the team. `follow_up`,
-   `remember` and `recall` are its memory of one person
-   (https://vatio.ai/docs/memory.md). `send_image` sends a photo a tool
-   returned, on WhatsApp.
+   sends a notice (`summary` or `alert`); say in the instructions when ("if
+   orders are overdue, send the team a summary with notify_team; if not, send
+   nothing"). `ask_team` takes a question to the team, and the agent passes
+   the answer on. `follow_up`, `remember` and `recall` are its memory of one
+   person (https://vatio.ai/docs/memory.md). `send_image` sends a photo a
+   tool returned, on WhatsApp.
 5. **What wakes it besides a message.** `set_schedule` with `key`, `days`,
    `at`, `timezone`, `to` (`team`, `developer`, `owner`, or phone numbers) and
    `event`, an instruction that says how to look things up ("It is Monday
@@ -173,9 +176,9 @@ For each thing that matters, `add_test` with `question` (what someone would
 send) and `should` (what the answer has to do), or with the `chat_id` or
 `message_id` of a reply you already have. It answers at once with a
 `chat_id`; `get_test_results` with that `chat_id`, a few seconds later, says
-whether it passes. Three or four to start, including the hand-off and
-something it must not say: tests are what hold back a change that breaks an
-answer. `run_tests`, then `get_test_results` with its `run_id`, checks them
+whether it passes. Three or four to start, including a question it should
+take to the team and something it must not say: tests are what hold back a
+change that breaks an answer. `run_tests`, then `get_test_results` with its `run_id`, checks them
 all (https://vatio.ai/docs/tests.md).
 
 ### 6. Hand it over
@@ -258,8 +261,8 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
    with: `list_workspaces` then shows it and their role. Any other address is
    a different account. If it is not listed, the owner invites them
    (`invite_member`, or **Team** in the inbox).
-2. **Explain the agent** from `get_agent` (its job, tools, knowledge, when it
-   hands off), `get_status` and `list_schedules`.
+2. **Explain the agent** from `get_agent` (its job, tools, knowledge, what
+   it takes to the team), `get_status` and `list_schedules`.
 3. **Recommend from what you see:**
    - **Open reports** (`list_reports`): replies the team reported, with what
      should have happened. `list_reports` starts with how to work them: follow
@@ -274,9 +277,13 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
    - **Few or no tests:** offer to `add_test` what matters most.
    - **Nothing wakes it but messages:** offer a schedule or events, if its job
      would gain from them.
-   - **It tells nobody anything:** offer `notify_team` for handoffs, summaries
-     or alerts, and check with `get_settings` (`notifications`) that the right
-     people get them.
+   - **It tells nobody anything:** offer `ask_team` for what it cannot
+     answer and `notify_team` for summaries or alerts, and check with
+     `get_settings` (`notifications`) that the right people get them.
+   - **Its instructions hand customers to a person** (a `handoff` with
+     `notify_team`): `notify_team` refuses it (`no_handoff`). Rewrite them
+     with the person: questions go to `ask_team`, actions that need a yes get
+     `approval`, and what the team should know is a `summary`.
 4. **Change it like the rest of the team.** Every change builds on the
    newest version, which the whole workspace shares.
 
@@ -317,6 +324,11 @@ Do not promise these:
   signed-in user. Instagram does not let a business write first.
 - It does not choose who on the team hears from it. It picks the notice's
   kind with `notify_team`; who gets it, and where, is the workspace's setting.
+- It does not hand a conversation to a person, and nobody writes as it from
+  the inbox or the MCP. Someone on the team who answers from the WhatsApp
+  Business or Instagram app turns it off in that conversation, until **Turn
+  the agent on** in the inbox or `hand_back_conversation`
+  (https://vatio.ai/docs/takeover.md).
 
 ## Mistakes that cost a session {#mistakes-that-cost-a-session}
 
@@ -325,7 +337,7 @@ Do not promise these:
 | `create_workspace` when the app already has one | A second agent, while the app talks to the first | `list_workspaces` and the app's code first |
 | Files written because the MCP is not connected | Nothing is built | Have the person connect the MCP, and wait |
 | An `update_agent` `tools` list that leaves a tool out | The agent loses that tool | Read `get_agent` first |
-| A tool of your own to ask for a person | Nobody gets a notice in For you | `notify_team` with `handoff`; your own tool only to also alert your system |
+| Instructions that hand the customer to a person | `notify_team` refuses a `handoff` (`no_handoff`), and nobody answers in the agent's place | `ask_team` for what it cannot answer, `approval` on a tool that needs a yes, a `summary` for what the team should know |
 | `base_url` on `localhost` | Every call fails | An API reachable from the internet |
 | An API key in a tool's `headers` | The key sits in the tool's definition | `set_secret`, read as `$env.KEY` |
 | A failure returned as a 200 | The agent reads it as an answer | The real status code |
