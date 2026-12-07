@@ -37,8 +37,8 @@ work around a missing MCP with files: Vatio reads none of them.
 
 What the MCP cannot do, the person does in the inbox
 (https://inbox.vatio.ai): connecting WhatsApp or Instagram (Meta's consent
-opens only in a browser; `get_whatsapp` and `share_instagram_connect_link`
-give the link), creating a secret key (shown once, to a person), and paying.
+opens only in a browser; `get_settings` (`whatsapp`) and
+`share_instagram_connect_link` give the link), creating a secret key (shown once, to a person), and paying.
 The whole list: https://vatio.ai/docs/mcp.md#what-the-inbox-does-instead.
 
 ## Starting a new agent {#starting-a-new-agent}
@@ -140,12 +140,12 @@ know and asks the team (`ask_team`).
    chat (https://vatio.ai/docs/schedules.md). Events: the app's backend
    publishes them with a secret key the person creates in the inbox; write the
    call there (https://vatio.ai/docs/api/events.md). Follow-ups: `follow_up`.
-6. **Who gets its notices.** They must be on the team: `invite_member` with
+6. **Who gets its notices.** They must be on the team: `set_member` with
    `email` and `role: "supervisor"` (the owner's, with a `code` from their
    authenticator app), or **Team** in the inbox. `get_settings`
    (`notifications`) shows who gets what: always in the inbox's For you page,
-   and on WhatsApp unless they turned it off (`set_notifications`, with their
-   yes).
+   and on WhatsApp unless they turned it off (`update_settings` with
+   `notifications`, with their yes).
 
 ### 4. Try it
 
@@ -244,7 +244,7 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
    conversation: create a new chat when someone signs in or out.
 5. **When the agent writes first in the app** (an event or a follow-up to a
    signed-in user), the app's backend hears `message.sent` on a webhook and
-   sends the push (https://vatio.ai/docs/api/events.md). `create_webhook`
+   sends the push (https://vatio.ai/docs/api/events.md). `set_webhook`
    with the `url`; run the command it answers with inside the one that stores
    the secret in the project's secrets, and never print the secret.
    `test_webhook` checks the backend's signature check.
@@ -260,13 +260,14 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
    workspace, the MCP must be signed in with the email they were invited
    with: `list_workspaces` then shows it and their role. Any other address is
    a different account. If it is not listed, the owner invites them
-   (`invite_member`, or **Team** in the inbox).
+   (`set_member`, or **Team** in the inbox). A role that changes shows in
+   the MCP's tools after reconnecting it (in Claude Code, `/mcp`).
 2. **Explain the agent** from `get_agent` (its job, tools, knowledge, what
-   it takes to the team), `get_status` and `list_schedules`.
+   it takes to the team), `get_status` and `get_settings` (`schedules`).
 3. **Recommend from what you see:**
-   - **Open reports** (`list_reports`): replies the team reported, with what
-     should have happened. `list_reports` starts with how to work them: follow
-     it. Fix each cause where it lives (the backend, the agent, or Vatio),
+   - **Open reports** (`get_test_results` with no arguments): replies the
+     team reported, with what should have happened. It starts with how to
+     work them: follow it. Fix each cause where it lives (the backend, the agent, or Vatio),
      show the person the fix first, and `run_tests` until the reports pass and
      nothing that passed before fails. Refer to reports by id and never quote
      what a person wrote (https://vatio.ai/docs/improve.md).
@@ -302,12 +303,12 @@ Schedules and quiet hours apply on save.
   is no need to ask for each change.
 - **`get_status`** says where it stands (`shipping.state`): `live`,
   `testing`, or `held` (`shipping.held.tests` names the test that fails on it). Another
-  change that fixes it moves it on, as do `remove_test` for a test the change
+  change that fixes it moves it on, as do `remove` (kind `test`) for a test the change
   made obsolete (the person's call) and a passing `run_tests` run.
 - **To undo a change**, make the one that reverts it. There is no rollback.
 
 A tool that refuses says what to do next: follow it. A change to an agent
-people already talk to, `remove_test`, `erase_contact` and turning WhatsApp
+people already talk to, `remove`, `erase_contact` and turning WhatsApp
 live on are the person's call: ask first.
 
 ## What the agent does not do {#what-the-agent-does-not-do}
