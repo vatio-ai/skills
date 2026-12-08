@@ -139,7 +139,11 @@ know and asks the team (`ask_team`).
    nothing is due, send nothing."); it runs once per person, in their WhatsApp
    chat (https://vatio.ai/docs/schedules.md). Events: the app's backend
    publishes them with a secret key the person creates in the inbox; write the
-   call there (https://vatio.ai/docs/api/events.md). Follow-ups: `follow_up`.
+   call there (https://vatio.ai/docs/api/events.md). A message the backend
+   knows it must send, now or at a set time, as written or from a `brief` the
+   agent words: `POST /messages` with `at`
+   (https://vatio.ai/docs/api/messages.md). One for one person, asked of you
+   in this session: `send_message`. Follow-ups: `follow_up`.
 6. **Who gets its notices.** They must be on the team: `set_member` with
    `email` and `role: "supervisor"` (the owner's, with a `code` from their
    authenticator app), or **Team** in the inbox. `get_settings`
