@@ -124,6 +124,12 @@ know and asks the team (`ask_team`).
    Tools run on Vatio's servers: the API must be reachable from the internet,
    never `localhost`. An endpoint the app lacks is yours to write in the app,
    one per job.
+
+   The model needs no key: Vatio's is used. When the person wants the
+   workspace to pay OpenRouter itself, `set_secret` with `key:
+   "OPENROUTER_API_KEY"` and their key (Vatio checks it with OpenRouter first);
+   `get_status` (`model_key`) then says `workspace`
+   (https://vatio.ai/docs/data.md#your-own-openrouter-key).
 4. **Its built-in tools**, listed in `update_agent`'s `tools` next to its own
    (`tools` replaces the whole list: read `get_agent` first). `notify_team`
    sends a notice (`summary` or `alert`); say in the instructions when ("if
