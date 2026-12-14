@@ -37,7 +37,7 @@ work around a missing MCP with files: Vatio reads none of them.
 
 What the MCP cannot do, the person does in the inbox
 (https://inbox.vatio.ai): connecting WhatsApp or Instagram (Meta's consent
-opens only in a browser; `connect_channel` gives the link), creating a secret key (shown once, to a person), and paying.
+opens only in a browser; `connect_channel` gives the link) and creating a secret key (shown once, to a person), both under **Channels**.
 The whole list: https://vatio.ai/docs/mcp.md#what-the-inbox-does-instead.
 
 ## Starting a new agent {#starting-a-new-agent}
@@ -151,10 +151,9 @@ know and asks the team (`ask_team`).
    in this session: `send_message`. Follow-ups: `follow_up`.
 6. **Who gets its notices.** They must be on the team: `set_member` with
    `email` and `role: "supervisor"` (the owner's, with a `code` from their
-   authenticator app), or **Team** in the inbox. `get_settings`
-   (`notifications`) shows who gets what: always in the inbox's For you page,
-   and on WhatsApp unless they turned it off (`update_settings` with
-   `notifications`, with their yes).
+   authenticator app). `get_settings` (`notifications`) shows who gets what:
+   always in their `list_notices`, and on WhatsApp unless they turned it off
+   (`update_settings` with `notifications`, with their yes).
 
 ### 4. Try it
 
@@ -270,7 +269,7 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
    workspace, the MCP must be signed in with the email they were invited
    with: `list_workspaces` then shows it and their role. Any other address is
    a different account. If it is not listed, the owner invites them
-   (`set_member`, or **Team** in the inbox). A role that changes shows in
+   (`set_member`). A role that changes shows in
    the MCP's tools after reconnecting it (in Claude Code, `/mcp`).
 2. **Explain the agent** from `get_agent` (its job, tools, knowledge, what
    it takes to the team), `get_status` and `get_settings` (`schedules`).
