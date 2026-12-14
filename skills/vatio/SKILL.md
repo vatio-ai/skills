@@ -37,8 +37,7 @@ work around a missing MCP with files: Vatio reads none of them.
 
 What the MCP cannot do, the person does in the inbox
 (https://inbox.vatio.ai): connecting WhatsApp or Instagram (Meta's consent
-opens only in a browser; `get_settings` (`whatsapp`) and
-`share_instagram_connect_link` give the link), creating a secret key (shown once, to a person), and paying.
+opens only in a browser; `connect_channel` gives the link), creating a secret key (shown once, to a person), and paying.
 The whole list: https://vatio.ai/docs/mcp.md#what-the-inbox-does-instead.
 
 ## Starting a new agent {#starting-a-new-agent}
@@ -257,7 +256,8 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
    sends the push (https://vatio.ai/docs/api/events.md). `set_webhook`
    with the `url`; run the command it answers with inside the one that stores
    the secret in the project's secrets, and never print the secret.
-   `test_webhook` checks the backend's signature check.
+   `set_webhook` with its `id` and `test: true` checks the backend's
+   signature check.
 6. **Try it in a development build**: something its knowledge answers and,
    signed in as a test user, something a private tool answers.
    `origin_not_allowed` means the call sent no origin at all; a browser and
@@ -281,8 +281,8 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
      show the person the fix first, and `run_tests` until the reports pass and
      nothing that passed before fails. Refer to reports by id and never quote
      what a person wrote (https://vatio.ai/docs/improve.md).
-   - **Tools failing** (`get_tool_health`): the fix is in the backend they
-     call.
+   - **Tools failing** (`list_notices` with `tool_health: true`): the fix is
+     in the backend they call.
    - **A change held back:** `shipping.held.tests` in `get_status` names the
      test.
    - **Few or no tests:** offer to `add_test` what matters most.
@@ -338,7 +338,8 @@ Do not promise these:
 - It does not hand a conversation to a person, and nobody writes as it from
   the inbox or the MCP. Someone on the team who answers from the WhatsApp
   Business or Instagram app turns it off in that conversation, until **Turn
-  the agent on** in the inbox or `hand_back_conversation`
+  the agent on** in the inbox or `send_message` with `chat_id` and
+  `hand_back: true`
   (https://vatio.ai/docs/takeover.md).
 
 ## Mistakes that cost a session {#mistakes-that-cost-a-session}
