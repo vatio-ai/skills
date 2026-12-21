@@ -71,12 +71,12 @@ know and asks the team (`ask_team`).
 3. **What it knows and what it looks up.** Text that rarely changes (policies,
    prices, how-tos) is knowledge. Anything that lives in the app (an order, a
    booking, a balance) is a tool that reads it fresh each time.
-4. **What it may do alone.** Which actions are tools, which need a person's
-   yes first (a refund, a cancellation), and which are only for the team.
+4. **What it may do alone.** Which actions are tools, which need the
+   person's own yes first (a booking, a cancellation), and which are only for
+   the team.
 5. **What it tells the team, and when it stays quiet.** A notice: a question
-   it cannot answer (`ask_team`), an approval (a tool with `approval`), a
-   summary of work it did on its own or of something the team should hear,
-   or an alert (`notify_team`). The agent picks the kind; the workspace
+   it cannot answer (`ask_team`), a summary of work it did on its own or of
+   something the team should hear, or an alert (`notify_team`). The agent picks the kind; the workspace
    decides who gets it (https://vatio.ai/docs/notices.md). It answers every
    customer itself and never hands a conversation to a person
    (https://vatio.ai/docs/takeover.md). An agent that writes only when it
@@ -102,11 +102,12 @@ know and asks the team (`ask_team`).
    (`method`, `base_url: "$env.APP_API"`, `path`, `headers:
    {"Authorization": "Bearer $env.APP_API_KEY"}`, `query`, `body`…) and
    `respond`.
-   - `approval`: a person says yes before the call runs, the team on WhatsApp
-     (`by: supervisor`) or the person in the conversation, with a tap on a card
-     (two buttons on WhatsApp and Instagram) or a yes in the chat (`by: contact`,
-     `preview: true` when the backend can say what it would do without doing
-     it) (https://vatio.ai/docs/approvals.md).
+   - `approval`: the person in the conversation says yes before the call
+     runs, with a tap on a card (two buttons on WhatsApp and Instagram) or a
+     yes in the chat (`by: contact`, the only value; `preview: true` when the
+     backend can say what it would do without doing it). The team cannot
+     approve a call: one only the team may make gets `access` with a team
+     role (https://vatio.ai/docs/approvals.md).
    - `respond.choices`: what the person picks from (times, professionals,
      plans) becomes buttons they tap instead of typing, and the agent gets the
      id of the one tapped: `{"from": "slots", "id": "id", "title": "label"}`.
@@ -292,8 +293,9 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
      `get_settings` (`notifications`) that the right people get them.
    - **Its instructions hand customers to a person** (a `handoff` with
      `notify_team`): `notify_team` refuses it (`no_handoff`). Rewrite them
-     with the person: questions go to `ask_team`, actions that need a yes get
-     `approval`, and what the team should know is a `summary`.
+     with the person: questions go to `ask_team`, actions that need the
+     customer's yes get `approval`, and what the team should know is a
+     `summary`.
 4. **Change it like the rest of the team.** Every change builds on the
    newest version, which the whole workspace shares.
 
@@ -348,7 +350,7 @@ Do not promise these:
 | `create_workspace` when the app already has one | A second agent, while the app talks to the first | `list_workspaces` and the app's code first |
 | Files written because the MCP is not connected | Nothing is built | Have the person connect the MCP, and wait |
 | An `update_agent` `tools` list that leaves a tool out | The agent loses that tool | Read `get_agent` first |
-| Instructions that hand the customer to a person | `notify_team` refuses a `handoff` (`no_handoff`), and nobody answers in the agent's place | `ask_team` for what it cannot answer, `approval` on a tool that needs a yes, a `summary` for what the team should know |
+| Instructions that hand the customer to a person | `notify_team` refuses a `handoff` (`no_handoff`), and nobody answers in the agent's place | `ask_team` for what it cannot answer, `approval` on a tool that needs the customer's yes, a `summary` for what the team should know |
 | `base_url` on `localhost` | Every call fails | An API reachable from the internet |
 | An API key in a tool's `headers` | The key sits in the tool's definition | `set_secret`, read as `$env.KEY` |
 | A failure returned as a 200 | The agent reads it as an answer | The real status code |
