@@ -50,7 +50,7 @@ The whole list: https://vatio.ai/docs/mcp.md#what-the-inbox-does-instead.
 - The app's code, if there is one: what it does and for whom, the API an agent
   could call (routes, controllers, an OpenAPI file), how its users sign in,
   docs or policies an agent could read, and whether Vatio is already in it
-  (`cdn.vatio.ai`, `@vatio-ai/widget`, `data-workspace`, an SDK's setup), which
+  (`cdn.vatio.ai`, `@vatio-ai/sdk`, `@vatio-ai/widget`, an SDK's setup), which
   names its workspace.
 
 Tell the person what you found and what you recommend before building.
@@ -64,7 +64,7 @@ know and asks the team (`ask_team`).
 
 1. **Its job.** What it does, for whom, and what it must never say or promise
    (discounts, delivery dates, diagnoses).
-2. **What wakes it.** Messages (WhatsApp, Instagram, the web widget, an app); a
+2. **What wakes it.** Messages (WhatsApp, Instagram, a website, an app); a
    schedule ("every weekday at 8:00, tell the owner what is overdue"); events
    from the app's backend ("an order shipped"), now or at a set time;
    follow-ups it sets itself ("ask on Friday whether the quote was accepted").
@@ -207,20 +207,24 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
    so, and tell the Vatio team with `send_feedback` that one was asked for,
    rather than improvising one.
 2. **One publishable key.** `get_status` returns `put_in_the_app`:
-   `publishable_key`, and `widget`, the widget's script tag with it. The same
-   `vatpub_` key serves development and release builds, from any site or app,
-   and is meant to ship in page source and inside an app: put it in the app's
+   `publishable_key`, which every SDK takes as `token`. The same `vatpub_` key
+   serves development and release builds, from any site or app, and is meant
+   to ship in page source and inside an app: put it in the app's
    configuration (an environment variable, a build setting). Make no key of
-   your own (https://vatio.ai/docs/channels/widget.md). A page served from the
+   your own (https://vatio.ai/docs/sdk/index.md#publishable-keys). A page served from the
    developer's machine (`localhost`, a private address, a `.local` or `.test`
    name) and a debug build of a mobile app talk to the newest version, as the
    team; everywhere else the app talks to the version everyone has.
 3. **Add it, in the app's own style.**
-   - **Web:** the widget, once for the whole app: its script tag in the
-     layout every page shares, or `@vatio-ai/widget` mounted from the app's
-     root (in React, in an effect that returns `widget.unmount`). The browser
-     SDK (https://vatio.ai/docs/sdk/index.md) only when asked for an
-     interface of your own.
+   - **Web:** the browser SDK, `npm install @vatio-ai/sdk`, or
+     `<script src="https://cdn.vatio.ai/v1/sdk.js">` (it leaves `window.Vatio`)
+     where there is no bundler (https://vatio.ai/docs/sdk/index.md#browser-sdk).
+     It has no UI: draw the chat once for the whole app, in the app's own
+     components and style, mounted from the root or the layout every page
+     shares; call `Vatio.chat` on the visitor's first message and
+     `chat.close()` when it unmounts. Vatio's old widget
+     (`cdn.vatio.ai/v1/widget.js`, `@vatio-ai/widget`) is retired and shows
+     nothing: replace it with the SDK where you find it.
    - **iOS:** the Swift package `vatio-ai/ios`
      (https://vatio.ai/docs/sdk/ios.md). It has no UI: start the chat screen
      from `Example/VatioExample/Views.swift` in https://github.com/vatio-ai/ios,
@@ -246,7 +250,7 @@ section), or WhatsApp and Instagram, which the person connects in the inbox.
    secrets, never in the frontend or a commit; with it the backend signs a
    short-lived token for the signed-in user
    (https://vatio.ai/docs/authentication/index.md). The web passes it to the
-   widget as `data-visitor-token` or to `identify()`
+   browser SDK as `visitorToken`
    (https://vatio.ai/docs/authentication/sessions.md); a mobile app gets it
    from a backend endpoint that requires the app's own session, and passes it
    to `VatioChat` as `visitorToken`. A different user is a different
